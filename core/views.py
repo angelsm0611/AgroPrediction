@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.db.models import Avg, Count
 from .forms import PrediccionForm
 from .models import Prediction
 import joblib
@@ -35,3 +36,25 @@ def predecir_humedad(request):
         form = PrediccionForm()
 
     return render(request, 'predict_form.html', {'form':form, 'resultado': resultado})
+
+def dashboard(request):
+    #datos agregados
+    predicciones = Prediction.objects.select_related('cultivo').order_by('-fecha_prediccion')[:50]
+
+    #promedios
+    data_agrupada = (
+        Prediction.objects.values('cultivo__nombre')
+        .annotate(promedio=Avg('valor_predicho'), cantidad=Count('id'))
+        .order_by('cultivo__nombre')
+    )
+
+    labels = [d['cultivo__nombre'] for d in data_agrupada]
+    valores = [round(d['promedio'], 2)  for d in data_agrupada]
+
+    contexto = {
+        'predicciones' : predicciones,
+        'labels': str(labels),
+        'valores': str(valores),
+    }
+
+    return render(request, 'dashboard.html', contexto)
