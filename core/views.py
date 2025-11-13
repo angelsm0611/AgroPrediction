@@ -28,7 +28,8 @@ def predecir_humedad(request):
 
             Prediction.objects.create(
                 cultivo=cultivo,
-                valor_predicho=pred
+                valor_predicho=pred,
+                usuario=request.user
             )
 
             resultado = round(pred, 2)
@@ -39,7 +40,7 @@ def predecir_humedad(request):
 
 def dashboard(request):
     #datos agregados
-    predicciones = Prediction.objects.select_related('cultivo').order_by('-fecha_prediccion')[:50]
+    predicciones = Prediction.objects.filter(usuario=request.user).order_by('-fecha_prediccion')[:50]
 
     #promedios
     data_agrupada = (
