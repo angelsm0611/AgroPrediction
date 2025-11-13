@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from core.views import predecir_humedad
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('predecir/', predecir_humedad, name='predecir_humedad'),
 ]
