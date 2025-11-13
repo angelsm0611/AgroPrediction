@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de humedad</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+<body class="p-5">
+    <div class="container">
+        <h2 class="mb-4">🌾 Predicción de Humedad del Suelo</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p}}
+            <button class="btn btn-success" type="submit">Predecir</button>
+        </form>
+
+        {% if resultado %}
+            <div class ="alert alert-info mt-4">
+                <strong>Resultado</strong> Humedad estimada: {{ resultado }}%
+            </div>
+        {% endif %}
+    </div>
+    
+</body>
+</html>
